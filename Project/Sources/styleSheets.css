@@ -1,0 +1,33 @@
+/* FMP_Doctors — light/dark chrome.
+ * Colours that must follow the OS appearance live here; structural values
+ * (type, method, events, sizing, borders that change geometry) stay in the
+ * .4DForm JSON. Keep every custom colour in both media blocks.
+ */
+
+@media (prefers-color-scheme: light) {
+	.pageBg, rectangle.pageBg { fill: #F5F7FA; stroke: #F5F7FA; }
+	.brandBand, rectangle.brandBand { fill: #2F54E5; stroke: #2F54E5; }
+	.panel, rectangle.panel { fill: #FFFFFF; stroke: #E1E6EC; }
+
+	.brandTitle, text.brandTitle { stroke: #FFFFFF; }
+	.fieldLabel, text.fieldLabel { stroke: #3C4858; }
+	.mutedText, text.mutedText { stroke: #6B7A8C; }
+	.faintText, text.faintText { stroke: #90A4AE; }
+
+	.input, input.input { fill: #FFFFFF; stroke: #1A1A1A; }
+	.readout, input.readout { fill: transparent; stroke: #6B7A8C; }
+}
+
+@media (prefers-color-scheme: dark) {
+	.pageBg, rectangle.pageBg { fill: #1E1E1E; stroke: #1E1E1E; }
+	.brandBand, rectangle.brandBand { fill: #2F54E5; stroke: #2F54E5; }
+	.panel, rectangle.panel { fill: #2A2A2A; stroke: #3A3A3A; }
+
+	.brandTitle, text.brandTitle { stroke: #FFFFFF; }
+	.fieldLabel, text.fieldLabel { stroke: #E0E0E0; }
+	.mutedText, text.mutedText { stroke: #A0A0A0; }
+	.faintText, text.faintText { stroke: #8A97A8; }
+
+	.input, input.input { fill: #2A2A2A; stroke: #E0E0E0; }
+	.readout, input.readout { fill: transparent; stroke: #A0A0A0; }
+}

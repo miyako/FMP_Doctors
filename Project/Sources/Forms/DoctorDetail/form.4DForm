@@ -3,7 +3,6 @@
 		"version": "1",
 		"kind": "form"
 	},
-	"colorScheme": "light",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 1040,
@@ -45,12 +44,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				},
 				"countText": {
 					"type": "input",
@@ -62,12 +60,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				},
 				"btnSave": {
 					"type": "button",
@@ -77,7 +74,6 @@
 					"width": 90,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnSave.4dm",
 					"events": [
 						"onClick"
@@ -91,7 +87,6 @@
 					"width": 90,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnDelete.4dm",
 					"events": [
 						"onClick"
@@ -105,7 +100,6 @@
 					"width": 90,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"action": "cancel"
 				}
 			}
@@ -120,7 +114,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_name": {
 					"type": "input",
@@ -132,8 +126,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_nameKana": {
 					"type": "text",
@@ -143,7 +136,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_nameKana": {
 					"type": "input",
@@ -155,8 +148,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_birthDate": {
 					"type": "text",
@@ -166,7 +158,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_birthDate": {
 					"type": "input",
@@ -178,9 +170,8 @@
 					"dataSourceTypeHint": "date",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF",
-					"dateFormat": "systemShort"
+					"dateFormat": "systemShort",
+					"class": "input"
 				},
 				"l_ageText": {
 					"type": "text",
@@ -190,7 +181,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_ageText": {
 					"type": "input",
@@ -202,12 +193,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				},
 				"l_gender": {
 					"type": "text",
@@ -217,7 +207,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_gender": {
 					"type": "dropdown",
@@ -237,7 +227,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_licenseNumber": {
 					"type": "input",
@@ -249,8 +239,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_licenseDate": {
 					"type": "text",
@@ -260,7 +249,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_licenseDate": {
 					"type": "input",
@@ -272,9 +261,8 @@
 					"dataSourceTypeHint": "date",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF",
-					"dateFormat": "systemShort"
+					"dateFormat": "systemShort",
+					"class": "input"
 				},
 				"l_jmaMemberId": {
 					"type": "text",
@@ -284,7 +272,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_jmaMemberId": {
 					"type": "input",
@@ -296,8 +284,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_facility": {
 					"type": "text",
@@ -307,7 +294,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_facility": {
 					"type": "input",
@@ -319,8 +306,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_phone": {
 					"type": "text",
@@ -330,7 +316,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_phone": {
 					"type": "input",
@@ -342,8 +328,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_postalCode": {
 					"type": "text",
@@ -353,7 +338,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_postalCode": {
 					"type": "input",
@@ -365,8 +350,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_address": {
 					"type": "text",
@@ -376,7 +360,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_address": {
 					"type": "input",
@@ -388,8 +372,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_email": {
 					"type": "text",
@@ -399,7 +382,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_email": {
 					"type": "input",
@@ -411,8 +394,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_note": {
 					"type": "text",
@@ -422,7 +404,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_note": {
 					"type": "input",
@@ -434,8 +416,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_primaryDepartment": {
 					"type": "text",
@@ -445,7 +426,7 @@
 					"width": 110,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_primaryDepartment": {
 					"type": "dropdown",
@@ -467,12 +448,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				}
 			}
 		},
@@ -547,7 +527,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"ddEditDepartment": {
 					"type": "dropdown",
@@ -567,7 +547,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_note": {
 					"type": "input",
@@ -579,8 +559,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_addDept": {
 					"type": "text",
@@ -590,7 +569,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"ddAddDepartment": {
 					"type": "dropdown",
@@ -610,7 +589,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnApplyDepartment.4dm",
 					"events": [
 						"onClick"
@@ -624,7 +602,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnAddDepartment.4dm",
 					"events": [
 						"onClick"
@@ -638,7 +615,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnDeleteDepartment.4dm",
 					"events": [
 						"onClick"
@@ -729,7 +705,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"ddEditSpecialty": {
 					"type": "dropdown",
@@ -749,7 +725,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_acquired": {
 					"type": "input",
@@ -761,9 +737,8 @@
 					"dataSourceTypeHint": "date",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF",
-					"dateFormat": "systemShort"
+					"dateFormat": "systemShort",
+					"class": "input"
 				},
 				"l_note": {
 					"type": "text",
@@ -773,7 +748,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_note": {
 					"type": "input",
@@ -785,8 +760,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_addSpec": {
 					"type": "text",
@@ -796,7 +770,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"ddAddSpecialty": {
 					"type": "dropdown",
@@ -816,7 +790,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnApplySpecialty.4dm",
 					"events": [
 						"onClick"
@@ -830,7 +803,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnAddSpecialty.4dm",
 					"events": [
 						"onClick"
@@ -844,7 +816,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnDeleteSpecialty.4dm",
 					"events": [
 						"onClick"
@@ -935,7 +906,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"ddEditSociety": {
 					"type": "dropdown",
@@ -955,7 +926,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_memberNumber": {
 					"type": "input",
@@ -967,8 +938,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_note": {
 					"type": "text",
@@ -978,7 +948,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_note": {
 					"type": "input",
@@ -990,8 +960,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_addSoc": {
 					"type": "text",
@@ -1001,7 +970,7 @@
 					"width": 120,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"ddAddSociety": {
 					"type": "dropdown",
@@ -1021,7 +990,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnApplySociety.4dm",
 					"events": [
 						"onClick"
@@ -1035,7 +1003,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnAddSociety.4dm",
 					"events": [
 						"onClick"
@@ -1049,7 +1016,6 @@
 					"width": 110,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnDeleteSociety.4dm",
 					"events": [
 						"onClick"

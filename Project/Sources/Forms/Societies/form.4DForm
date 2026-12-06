@@ -3,7 +3,6 @@
 		"version": "1",
 		"kind": "form"
 	},
-	"colorScheme": "light",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 980,
@@ -30,8 +29,7 @@
 					"top": 0,
 					"width": 980,
 					"height": 620,
-					"fill": "#F5F7FA",
-					"stroke": "#F5F7FA"
+					"class": "pageBg"
 				},
 				"band": {
 					"type": "rectangle",
@@ -39,8 +37,7 @@
 					"top": 0,
 					"width": 980,
 					"height": 68,
-					"fill": "#2F54E5",
-					"stroke": "#2F54E5"
+					"class": "brandBand"
 				},
 				"titleLabel": {
 					"type": "text",
@@ -50,8 +47,8 @@
 					"width": 360,
 					"height": 36,
 					"fontSize": 22,
-					"stroke": "#FFFFFF",
-					"fontWeight": "bold"
+					"fontWeight": "bold",
+					"class": "brandTitle"
 				},
 				"countText": {
 					"type": "input",
@@ -63,12 +60,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				},
 				"btnClose": {
 					"type": "button",
@@ -78,7 +74,6 @@
 					"width": 88,
 					"height": 32,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"action": "cancel"
 				},
 				"itemList": {
@@ -156,8 +151,7 @@
 					"top": 96,
 					"width": 346,
 					"height": 440,
-					"fill": "#FFFFFF",
-					"stroke": "#E1E6EC"
+					"class": "panel"
 				},
 				"editTitle": {
 					"type": "input",
@@ -169,12 +163,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				},
 				"l_societyNumber": {
 					"type": "text",
@@ -184,7 +177,7 @@
 					"width": 110,
 					"height": 22,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_societyNumber": {
 					"type": "input",
@@ -196,8 +189,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_name": {
 					"type": "text",
@@ -207,7 +199,7 @@
 					"width": 110,
 					"height": 22,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_name": {
 					"type": "input",
@@ -219,8 +211,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_url": {
 					"type": "text",
@@ -230,7 +221,7 @@
 					"width": 110,
 					"height": 22,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_url": {
 					"type": "input",
@@ -242,8 +233,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_nameKana": {
 					"type": "text",
@@ -253,7 +243,7 @@
 					"width": 110,
 					"height": 22,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_nameKana": {
 					"type": "input",
@@ -265,8 +255,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"btnNew": {
 					"type": "button",
@@ -276,7 +265,6 @@
 					"width": 96,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnNew.4dm",
 					"events": [
 						"onClick"
@@ -290,7 +278,6 @@
 					"width": 96,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnDelete.4dm",
 					"events": [
 						"onClick"
@@ -304,7 +291,6 @@
 					"width": 96,
 					"height": 30,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnSave.4dm",
 					"events": [
 						"onClick"
@@ -320,12 +306,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				}
 			}
 		}

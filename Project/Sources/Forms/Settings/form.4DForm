@@ -3,7 +3,6 @@
 		"version": "1",
 		"kind": "form"
 	},
-	"colorScheme": "light",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 560,
@@ -30,8 +29,7 @@
 					"top": 0,
 					"width": 560,
 					"height": 360,
-					"fill": "#F5F7FA",
-					"stroke": "#F5F7FA"
+					"class": "pageBg"
 				},
 				"band": {
 					"type": "rectangle",
@@ -39,8 +37,7 @@
 					"top": 0,
 					"width": 560,
 					"height": 72,
-					"fill": "#2F54E5",
-					"stroke": "#2F54E5"
+					"class": "brandBand"
 				},
 				"titleLabel": {
 					"type": "text",
@@ -50,8 +47,8 @@
 					"width": 300,
 					"height": 36,
 					"fontSize": 22,
-					"stroke": "#FFFFFF",
-					"fontWeight": "bold"
+					"fontWeight": "bold",
+					"class": "brandTitle"
 				},
 				"btnClose": {
 					"type": "button",
@@ -61,7 +58,6 @@
 					"width": 88,
 					"height": 32,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"action": "cancel"
 				},
 				"l_title": {
@@ -72,7 +68,7 @@
 					"width": 140,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"i_title": {
 					"type": "input",
@@ -84,8 +80,7 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF"
+					"class": "input"
 				},
 				"l_logo": {
 					"type": "text",
@@ -95,7 +90,7 @@
 					"width": 140,
 					"height": 24,
 					"fontSize": 12,
-					"stroke": "#3C4858"
+					"class": "fieldLabel"
 				},
 				"logoNote": {
 					"type": "text",
@@ -105,7 +100,7 @@
 					"width": 330,
 					"height": 40,
 					"fontSize": 11,
-					"stroke": "#6B7A8C"
+					"class": "mutedText"
 				},
 				"logText": {
 					"type": "input",
@@ -117,12 +112,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				},
 				"btnSave": {
 					"type": "button",
@@ -132,7 +126,6 @@
 					"width": 110,
 					"height": 32,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnSave.4dm",
 					"events": [
 						"onClick"

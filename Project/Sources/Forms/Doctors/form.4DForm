@@ -3,7 +3,6 @@
 		"version": "1",
 		"kind": "form"
 	},
-	"colorScheme": "light",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 980,
@@ -30,8 +29,7 @@
 					"top": 0,
 					"width": 980,
 					"height": 620,
-					"fill": "#F5F7FA",
-					"stroke": "#F5F7FA"
+					"class": "pageBg"
 				},
 				"band": {
 					"type": "rectangle",
@@ -39,8 +37,7 @@
 					"top": 0,
 					"width": 980,
 					"height": 72,
-					"fill": "#2F54E5",
-					"stroke": "#2F54E5"
+					"class": "brandBand"
 				},
 				"titleLabel": {
 					"type": "text",
@@ -50,8 +47,8 @@
 					"width": 320,
 					"height": 34,
 					"fontSize": 22,
-					"stroke": "#FFFFFF",
-					"fontWeight": "bold"
+					"fontWeight": "bold",
+					"class": "brandTitle"
 				},
 				"companyLabel": {
 					"type": "input",
@@ -81,13 +78,12 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#1A1A1A",
-					"fill": "#FFFFFF",
 					"placeholder": "氏名・カナ・施設で検索",
 					"events": [
 						"onDataChange"
 					],
-					"method": "ObjectMethods/searchInput.4dm"
+					"method": "ObjectMethods/searchInput.4dm",
+					"class": "input"
 				},
 				"btnNew": {
 					"type": "button",
@@ -97,7 +93,6 @@
 					"width": 120,
 					"height": 32,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnNew.4dm",
 					"events": [
 						"onClick"
@@ -111,7 +106,6 @@
 					"width": 120,
 					"height": 32,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"method": "ObjectMethods/btnOpen.4dm",
 					"events": [
 						"onClick"
@@ -256,12 +250,11 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
-					"hideFocusRing": true
+					"hideFocusRing": true,
+					"class": "readout"
 				},
 				"btnClose": {
 					"type": "button",
@@ -271,7 +264,6 @@
 					"width": 92,
 					"height": 32,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"action": "cancel"
 				}
 			}

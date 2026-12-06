@@ -3,7 +3,6 @@
 		"version": "1",
 		"kind": "form"
 	},
-	"colorScheme": "light",
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 560,
@@ -30,8 +29,7 @@
 					"top": 0,
 					"width": 560,
 					"height": 360,
-					"fill": "#F5F7FA",
-					"stroke": "#F5F7FA"
+					"class": "pageBg"
 				},
 				"band": {
 					"type": "rectangle",
@@ -39,8 +37,7 @@
 					"top": 0,
 					"width": 560,
 					"height": 90,
-					"fill": "#2F54E5",
-					"stroke": "#2F54E5"
+					"class": "brandBand"
 				},
 				"title": {
 					"type": "text",
@@ -50,9 +47,9 @@
 					"width": 512,
 					"height": 46,
 					"fontSize": 26,
-					"stroke": "#FFFFFF",
 					"fontWeight": "bold",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "brandTitle"
 				},
 				"body1": {
 					"type": "text",
@@ -62,8 +59,8 @@
 					"width": 480,
 					"height": 40,
 					"fontSize": 13,
-					"stroke": "#3C4858",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "fieldLabel"
 				},
 				"body2": {
 					"type": "text",
@@ -73,8 +70,8 @@
 					"width": 480,
 					"height": 40,
 					"fontSize": 13,
-					"stroke": "#3C4858",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "fieldLabel"
 				},
 				"body3": {
 					"type": "text",
@@ -84,8 +81,8 @@
 					"width": 480,
 					"height": 24,
 					"fontSize": 11,
-					"stroke": "#6B7A8C",
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "mutedText"
 				},
 				"btnClose": {
 					"type": "button",
@@ -95,7 +92,6 @@
 					"width": 120,
 					"height": 32,
 					"fontSize": 13,
-					"stroke": "#1A1A1A",
 					"action": "cancel"
 				}
 			}

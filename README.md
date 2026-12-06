@@ -77,6 +77,7 @@ Project/Sources/
 ├── DatabaseMethods/     onStartup
 ├── Forms/               Menu / Doctors / DoctorDetail / Departments / Specialties / Societies / Settings / About
 ├── Methods/             Start, SeedData, Doctors_*, DoctorDetail_*, Masters_*, Settings_*, test_all ほか
+├── styleSheets.css      OS のライト/ダークに追従する色定義
 ├── menus.json           メニューバー
 └── folders.json         エクスプローラのフォルダ構成
 Resources/
@@ -135,6 +136,8 @@ FRESH=1 ./dev/run4d.sh test_all  # データを作り直してから実行
 ## 前提と割り切り
 
 - **UI 言語**: 日本語のみ。原典が日本語のサンプルなので、XLIFF による多言語化はしていません。
+- **外観**: フォームの `colorScheme` は固定せず、`Project/Sources/styleSheets.css` の
+  `prefers-color-scheme` で OS のライト/ダークに追従します。
 - **FileMaker のフレームワーク列**（`作成情報タイムスタンプ` など）は移植対象外です。
   4D 側では ORDA/フォームの標準機能で代替できる範囲に留めています。
 - **`gSystem` / `blank`**: グローバル領域と空テーブルは 4D では `Settings` 実体と
