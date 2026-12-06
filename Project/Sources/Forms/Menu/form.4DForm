@@ -1,0 +1,173 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 0,
+	"windowMinHeight": 0,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "医師名簿",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 460,
+					"height": 640,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 460,
+					"height": 200,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "医師名簿管理",
+					"left": 0,
+					"top": 96,
+					"width": 460,
+					"height": 44,
+					"fontSize": 28,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold",
+					"textAlign": "center"
+				},
+				"companyLabel": {
+					"type": "input",
+					"left": 0,
+					"top": 150,
+					"width": 460,
+					"height": 22,
+					"dataSource": "Form.companyName",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#D6DFFF",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "center"
+				},
+				"btnDoctors": {
+					"type": "button",
+					"text": "医師情報",
+					"left": 70,
+					"top": 236,
+					"width": 320,
+					"height": 48,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnDoctors.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDepartments": {
+					"type": "button",
+					"text": "診療科マスタ",
+					"left": 70,
+					"top": 296,
+					"width": 320,
+					"height": 48,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnDepartments.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnSpecialties": {
+					"type": "button",
+					"text": "専門医マスタ",
+					"left": 70,
+					"top": 356,
+					"width": 320,
+					"height": 48,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnSpecialties.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnSocieties": {
+					"type": "button",
+					"text": "学会マスタ",
+					"left": 70,
+					"top": 416,
+					"width": 320,
+					"height": 48,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnSocieties.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnAbout": {
+					"type": "button",
+					"text": "About",
+					"left": 70,
+					"top": 500,
+					"width": 320,
+					"height": 44,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnAbout.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnSettings": {
+					"type": "button",
+					"text": "設定",
+					"left": 70,
+					"top": 556,
+					"width": 320,
+					"height": 44,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnSettings.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"versionLabel": {
+					"type": "text",
+					"text": "4D 21.2 port of Claris FileMaker sample app 0101「医師名簿」",
+					"left": 0,
+					"top": 608,
+					"width": 460,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#90A4AE",
+					"textAlign": "center"
+				}
+			}
+		}
+	]
+}

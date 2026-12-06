@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Build Resources/sampleData.json from the FileMaker dump of app0101 (医師名簿).
+
+Input   : output/fm.json          (fmp2json "extracted/医師名簿.fmp12", git-ignored)
+Output  : Resources/sampleData.json
+
+The dump is authoritative (4dfmp12 skill): doctors, masters and the three
+join tables are carried over verbatim -- names, kana, ids, dates, member
+numbers and notes -- and the FileMaker UUIDs are kept as `fmId` provenance.
+
+Dates are kept as in the source file. Unlike a measurement log there is no
+"latest value" graph here, so SeedData.4dm does not shift them: a birth date
+must stay a birth date.
+
+FileMaker framework columns (作成情報タイムスタンプ, 作成者, 作成名, ...),
+the c_* calculation fields and the gSystem global table are not ported: they
+are recomputed in 4D (see Classes/*.4dm) or replaced by ORDA queries.
+
+Run:  tools/4dfmp12/fmp2json 'extracted/医師名簿.fmp12' output/fm.json
+      python3 dev/make_sample_data.py
+"""
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "output" / "fm.json"
+OUT = ROOT / "Resources" / "sampleData.json"
+
+PUA = re.compile(r"[\ue000-\uf8ff]")
+
+
+def clean(value):
+    if value is None:
+        return ""
+    return PUA.sub("", str(value)).strip()
+
+
+def date(value):
+    text = clean(value)
+    if not text:
+        return ""
+    parts = text.split("/")
+    if len(parts) != 3:
+        return text
+    year, month, day = parts
+    return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
+
+
+def table(dump, name):
+    for t in dump:
+        if t["name"] == name:
+            return t["values"]
+    return []
+
+
+def main():
+    dump = json.loads(SRC.read_text(encoding="utf-8"))
+
+    departments = [{
+        "fmId": clean(r.get("主キー")),
+        "code": clean(r.get("コード")),
+        "name": clean(r.get("診療科名")),
+        "nameKana": clean(r.get("診療科名_ふりがな")),
+    } for r in table(dump, "診療科マスタ")]
+
+    specialties = [{
+        "fmId": clean(r.get("主キー")),
+        "areaType": clean(r.get("領域区分")),
+        "baseArea": clean(r.get("基本領域")),
+        "name": clean(r.get("領域名")),
+        "nameKana": clean(r.get("領域名_ふりがな")),
+    } for r in table(dump, "専門医マスタ")]
+
+    societies = [{
+        "fmId": clean(r.get("主キー")),
+        "societyNumber": clean(r.get("学会番号")),
+        "name": clean(r.get("学会名")),
+        "url": clean(r.get("c_URL")),
+        "nameKana": clean(r.get("学会名_ふりがな")),
+    } for r in table(dump, "学会マスタ")]
+
+    # 会員診療科 is both a join table and the source of the doctor's primary
+    # department (会員.外部キー_会員診療科 points at one join record).
+    dept_join_by_fm = {}
+    doctor_departments = {clean(r.get("外部キー_会員")): [] for r in table(dump, "会員")}
+    for r in table(dump, "会員診療科"):
+        fm = clean(r.get("主キー"))
+        doctor_fm = clean(r.get("外部キー_会員"))
+        dept_fm = clean(r.get("外部キー_診療科"))
+        dept_join_by_fm[fm] = dept_fm
+        doctor_departments.setdefault(doctor_fm, []).append({
+            "fmId": fm,
+            "departmentFmId": dept_fm,
+            "note": clean(r.get("メモ")),
+        })
+
+    doctor_specialties = {clean(r.get("外部キー_会員")): [] for r in table(dump, "会員")}
+    for r in table(dump, "会員専門医"):
+        doctor_specialties.setdefault(clean(r.get("外部キー_会員")), []).append({
+            "fmId": clean(r.get("主キー")),
+            "specialtyFmId": clean(r.get("外部キー_専門医")),
+            "acquiredOn": date(r.get("取得年月日")),
+            "note": clean(r.get("メモ")),
+        })
+
+    doctor_societies = {clean(r.get("外部キー_会員")): [] for r in table(dump, "会員")}
+    for r in table(dump, "会員学会"):
+        doctor_societies.setdefault(clean(r.get("外部キー_会員")), []).append({
+            "fmId": clean(r.get("主キー")),
+            "societyFmId": clean(r.get("外部キー_学会")),
+            "memberNumber": clean(r.get("会員番号")),
+            "note": clean(r.get("メモ")),
+        })
+
+    doctors = []
+    for r in table(dump, "会員"):
+        fm = clean(r.get("主キー"))
+        doctors.append({
+            "fmId": fm,
+            "name": clean(r.get("氏名")),
+            "nameKana": clean(r.get("氏名カナ")),
+            "birthDate": date(r.get("生年月日")),
+            "gender": clean(r.get("性別")),
+            "licenseNumber": clean(r.get("医籍登録番号")),
+            "licenseDate": date(r.get("医籍登録年月日")),
+            "jmaMemberId": clean(r.get("日医会員ID")),
+            "facility": clean(r.get("所属施設名")),
+            "phone": clean(r.get("連絡先電話番号")),
+            "postalCode": clean(r.get("連絡先郵便番号")),
+            "address": clean(r.get("連絡先住所")),
+            "email": clean(r.get("連絡先メールアドレス")),
+            "note": clean(r.get("備考")),
+            "primaryDepartmentFmId": dept_join_by_fm.get(clean(r.get("外部キー_会員診療科")), ""),
+            "departments": doctor_departments.get(fm, []),
+            "specialties": doctor_specialties.get(fm, []),
+            "societies": doctor_societies.get(fm, []),
+        })
+
+    settings_row = table(dump, "systemDefault")[0]
+    settings = {"systemTitle": clean(settings_row.get("システムタイトル"))}
+
+    data = {
+        "$comment": "Generated by dev/make_sample_data.py from the FileMaker dump of app0101 医師名簿",
+        "settings": settings,
+        "departments": departments,
+        "specialties": specialties,
+        "societies": societies,
+        "doctors": doctors,
+    }
+    OUT.write_text(json.dumps(data, ensure_ascii=False, indent="\t") + "\n", encoding="utf-8")
+
+    joins = sum(len(d["departments"]) + len(d["specialties"]) + len(d["societies"]) for d in doctors)
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(doctors)} doctors, {len(departments)} departments, "
+          f"{len(specialties)} specialties, {len(societies)} societies, {joins} join rows")
+
+
+if __name__ == "__main__":
+    main()

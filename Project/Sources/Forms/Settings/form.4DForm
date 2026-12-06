@@ -1,0 +1,144 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 560,
+	"windowMinHeight": 320,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "設定",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 560,
+					"height": 360,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 560,
+					"height": 72,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "設定",
+					"left": 28,
+					"top": 18,
+					"width": 300,
+					"height": 36,
+					"fontSize": 22,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 452,
+					"top": 18,
+					"width": 88,
+					"height": 32,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"action": "cancel"
+				},
+				"l_title": {
+					"type": "text",
+					"text": "システムタイトル",
+					"left": 40,
+					"top": 110,
+					"width": 140,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_title": {
+					"type": "input",
+					"left": 190,
+					"top": 106,
+					"width": 330,
+					"height": 30,
+					"dataSource": "Form.systemTitle",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_logo": {
+					"type": "text",
+					"text": "システムロゴ",
+					"left": 40,
+					"top": 170,
+					"width": 140,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"logoNote": {
+					"type": "text",
+					"text": "コンテナ画像は移植対象外です（FileMaker から復元できません）",
+					"left": 190,
+					"top": 172,
+					"width": 330,
+					"height": 40,
+					"fontSize": 11,
+					"stroke": "#6B7A8C"
+				},
+				"logText": {
+					"type": "input",
+					"left": 40,
+					"top": 240,
+					"width": 480,
+					"height": 50,
+					"dataSource": "Form.logText",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 380,
+					"top": 300,
+					"width": 110,
+					"height": 32,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	]
+}

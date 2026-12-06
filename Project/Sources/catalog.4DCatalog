@@ -1,0 +1,466 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="FMP_Doctors" uuid="B0000000000000000000000000000000" collation_locale="ja">
+	<schema name="DEFAULT_SCHEMA"/>
+	<table name="Doctors" uuid="A0001000000000000000000000000000" id="1">
+		<field name="ID" uuid="F0001000100000000000000000000000" type="4" id="1" unique="true" autosequence="true" not_null="true">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0001000200000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0001000300000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">FileMaker 氏名</comment>
+			</field_extra>
+		</field>
+		<field name="nameKana" uuid="F0001000400000000000000000000000" type="14" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 氏名カナ</comment>
+			</field_extra>
+		</field>
+		<field name="birthDate" uuid="F0001000500000000000000000000000" type="8" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 生年月日</comment>
+			</field_extra>
+		</field>
+		<field name="gender" uuid="F0001000600000000000000000000000" type="14" id="6">
+			<field_extra>
+				<comment format="text">FileMaker 性別</comment>
+			</field_extra>
+		</field>
+		<field name="licenseNumber" uuid="F0001000700000000000000000000000" type="14" id="7">
+			<field_extra>
+				<comment format="text">FileMaker 医籍登録番号</comment>
+			</field_extra>
+		</field>
+		<field name="licenseDate" uuid="F0001000800000000000000000000000" type="8" id="8">
+			<field_extra>
+				<comment format="text">FileMaker 医籍登録年月日</comment>
+			</field_extra>
+		</field>
+		<field name="jmaMemberId" uuid="F0001000900000000000000000000000" type="14" id="9">
+			<field_extra>
+				<comment format="text">FileMaker 日医会員ID</comment>
+			</field_extra>
+		</field>
+		<field name="facility" uuid="F0001000A00000000000000000000000" type="14" id="10">
+			<field_extra>
+				<comment format="text">FileMaker 所属施設名</comment>
+			</field_extra>
+		</field>
+		<field name="phone" uuid="F0001000B00000000000000000000000" type="14" id="11">
+			<field_extra>
+				<comment format="text">FileMaker 連絡先電話番号</comment>
+			</field_extra>
+		</field>
+		<field name="postalCode" uuid="F0001000C00000000000000000000000" type="14" id="12">
+			<field_extra>
+				<comment format="text">FileMaker 連絡先郵便番号</comment>
+			</field_extra>
+		</field>
+		<field name="address" uuid="F0001000D00000000000000000000000" type="14" id="13">
+			<field_extra>
+				<comment format="text">FileMaker 連絡先住所</comment>
+			</field_extra>
+		</field>
+		<field name="email" uuid="F0001000E00000000000000000000000" type="14" id="14">
+			<field_extra>
+				<comment format="text">FileMaker 連絡先メールアドレス</comment>
+			</field_extra>
+		</field>
+		<field name="note" uuid="F0001000F00000000000000000000000" type="14" id="15">
+			<field_extra>
+				<comment format="text">FileMaker 備考</comment>
+			</field_extra>
+		</field>
+		<field name="primaryDepartmentID" uuid="F0001001000000000000000000000000" type="4" id="16">
+			<field_extra>
+				<comment format="text">代表診療科 -&gt; Departments.ID</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0001000100000000000000000000000"/>
+	</table>
+	<table name="DoctorDepartments" uuid="A0002000000000000000000000000000" id="2">
+		<field name="ID" uuid="F0002000100000000000000000000000" type="4" id="1" unique="true" autosequence="true" not_null="true">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0002000200000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="doctorID" uuid="F0002000300000000000000000000000" type="4" id="3">
+			<field_extra>
+				<comment format="text">FK -&gt; Doctors.ID</comment>
+			</field_extra>
+		</field>
+		<field name="departmentID" uuid="F0002000400000000000000000000000" type="4" id="4">
+			<field_extra>
+				<comment format="text">FK -&gt; Departments.ID</comment>
+			</field_extra>
+		</field>
+		<field name="note" uuid="F0002000500000000000000000000000" type="14" id="5">
+			<field_extra>
+				<comment format="text">FileMaker メモ</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0002000100000000000000000000000"/>
+	</table>
+	<table name="DoctorSpecialties" uuid="A0003000000000000000000000000000" id="3">
+		<field name="ID" uuid="F0003000100000000000000000000000" type="4" id="1" unique="true" autosequence="true" not_null="true">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0003000200000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="doctorID" uuid="F0003000300000000000000000000000" type="4" id="3">
+			<field_extra>
+				<comment format="text">FK -&gt; Doctors.ID</comment>
+			</field_extra>
+		</field>
+		<field name="specialtyID" uuid="F0003000400000000000000000000000" type="4" id="4">
+			<field_extra>
+				<comment format="text">FK -&gt; Specialties.ID</comment>
+			</field_extra>
+		</field>
+		<field name="acquiredOn" uuid="F0003000500000000000000000000000" type="8" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 取得年月日</comment>
+			</field_extra>
+		</field>
+		<field name="note" uuid="F0003000600000000000000000000000" type="14" id="6">
+			<field_extra>
+				<comment format="text">FileMaker メモ</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0003000100000000000000000000000"/>
+	</table>
+	<table name="DoctorSocieties" uuid="A0004000000000000000000000000000" id="4">
+		<field name="ID" uuid="F0004000100000000000000000000000" type="4" id="1" unique="true" autosequence="true" not_null="true">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0004000200000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="doctorID" uuid="F0004000300000000000000000000000" type="4" id="3">
+			<field_extra>
+				<comment format="text">FK -&gt; Doctors.ID</comment>
+			</field_extra>
+		</field>
+		<field name="societyID" uuid="F0004000400000000000000000000000" type="4" id="4">
+			<field_extra>
+				<comment format="text">FK -&gt; Societies.ID</comment>
+			</field_extra>
+		</field>
+		<field name="memberNumber" uuid="F0004000500000000000000000000000" type="14" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 会員番号</comment>
+			</field_extra>
+		</field>
+		<field name="note" uuid="F0004000600000000000000000000000" type="14" id="6">
+			<field_extra>
+				<comment format="text">FileMaker メモ</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0004000100000000000000000000000"/>
+	</table>
+	<table name="Departments" uuid="A0005000000000000000000000000000" id="5">
+		<field name="ID" uuid="F0005000100000000000000000000000" type="4" id="1" unique="true" autosequence="true" not_null="true">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0005000200000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="code" uuid="F0005000300000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">FileMaker コード</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0005000400000000000000000000000" type="14" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 診療科名</comment>
+			</field_extra>
+		</field>
+		<field name="nameKana" uuid="F0005000500000000000000000000000" type="14" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 診療科名_ふりがな</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0005000100000000000000000000000"/>
+	</table>
+	<table name="Specialties" uuid="A0006000000000000000000000000000" id="6">
+		<field name="ID" uuid="F0006000100000000000000000000000" type="4" id="1" unique="true" autosequence="true" not_null="true">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0006000200000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="areaType" uuid="F0006000300000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">FileMaker 領域区分 (基本/サブ)</comment>
+			</field_extra>
+		</field>
+		<field name="baseArea" uuid="F0006000400000000000000000000000" type="14" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 基本領域</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0006000500000000000000000000000" type="14" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 領域名</comment>
+			</field_extra>
+		</field>
+		<field name="nameKana" uuid="F0006000600000000000000000000000" type="14" id="6">
+			<field_extra>
+				<comment format="text">FileMaker 領域名_ふりがな</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0006000100000000000000000000000"/>
+	</table>
+	<table name="Societies" uuid="A0007000000000000000000000000000" id="7">
+		<field name="ID" uuid="F0007000100000000000000000000000" type="4" id="1" unique="true" autosequence="true" not_null="true">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0007000200000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="societyNumber" uuid="F0007000300000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">FileMaker 学会番号</comment>
+			</field_extra>
+		</field>
+		<field name="name" uuid="F0007000400000000000000000000000" type="14" id="4">
+			<field_extra>
+				<comment format="text">FileMaker 学会名</comment>
+			</field_extra>
+		</field>
+		<field name="url" uuid="F0007000500000000000000000000000" type="14" id="5">
+			<field_extra>
+				<comment format="text">FileMaker c_URL</comment>
+			</field_extra>
+		</field>
+		<field name="nameKana" uuid="F0007000600000000000000000000000" type="14" id="6">
+			<field_extra>
+				<comment format="text">FileMaker 学会名_ふりがな</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0007000100000000000000000000000"/>
+	</table>
+	<table name="Settings" uuid="A0008000000000000000000000000000" id="8">
+		<field name="ID" uuid="F0008000100000000000000000000000" type="4" id="1" unique="true" autosequence="true" not_null="true">
+			<field_extra>
+				<comment format="text">primary key</comment>
+			</field_extra>
+		</field>
+		<field name="fmId" uuid="F0008000200000000000000000000000" type="14" id="2">
+			<field_extra>
+				<comment format="text">FileMaker 主キー (UUID) kept as provenance</comment>
+			</field_extra>
+		</field>
+		<field name="systemTitle" uuid="F0008000300000000000000000000000" type="14" id="3">
+			<field_extra>
+				<comment format="text">FileMaker システムタイトル</comment>
+			</field_extra>
+		</field>
+		<field name="systemLogo" uuid="F0008000400000000000000000000000" type="12" id="4" outside_blob="true">
+			<field_extra>
+				<comment format="text">FileMaker システムロゴ (container; not recovered)</comment>
+			</field_extra>
+		</field>
+		<field name="updateLog" uuid="F0008000500000000000000000000000" type="14" id="5">
+			<field_extra>
+				<comment format="text">FileMaker 更新ログ audit trail</comment>
+			</field_extra>
+		</field>
+		<primary_key field_name="ID" field_uuid="F0008000100000000000000000000000"/>
+	</table>
+	<relation uuid="D0001000000000000000000000000000" name_Nto1="doctor" name_1toN="doctorDepartments" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0002000300000000000000000000000" name="doctorID">
+				<table_ref uuid="A0002000000000000000000000000000" name="DoctorDepartments"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0001000100000000000000000000000" name="ID">
+				<table_ref uuid="A0001000000000000000000000000000" name="Doctors"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0002000000000000000000000000000" name_Nto1="department" name_1toN="doctorDepartments" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0002000400000000000000000000000" name="departmentID">
+				<table_ref uuid="A0002000000000000000000000000000" name="DoctorDepartments"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0005000100000000000000000000000" name="ID">
+				<table_ref uuid="A0005000000000000000000000000000" name="Departments"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0003000000000000000000000000000" name_Nto1="doctor" name_1toN="doctorSpecialties" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0003000300000000000000000000000" name="doctorID">
+				<table_ref uuid="A0003000000000000000000000000000" name="DoctorSpecialties"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0001000100000000000000000000000" name="ID">
+				<table_ref uuid="A0001000000000000000000000000000" name="Doctors"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0004000000000000000000000000000" name_Nto1="specialty" name_1toN="doctorSpecialties" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0003000400000000000000000000000" name="specialtyID">
+				<table_ref uuid="A0003000000000000000000000000000" name="DoctorSpecialties"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0006000100000000000000000000000" name="ID">
+				<table_ref uuid="A0006000000000000000000000000000" name="Specialties"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0005000000000000000000000000000" name_Nto1="doctor" name_1toN="doctorSocieties" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0004000300000000000000000000000" name="doctorID">
+				<table_ref uuid="A0004000000000000000000000000000" name="DoctorSocieties"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0001000100000000000000000000000" name="ID">
+				<table_ref uuid="A0001000000000000000000000000000" name="Doctors"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0006000000000000000000000000000" name_Nto1="society" name_1toN="doctorSocieties" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0004000400000000000000000000000" name="societyID">
+				<table_ref uuid="A0004000000000000000000000000000" name="DoctorSocieties"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0007000100000000000000000000000" name="ID">
+				<table_ref uuid="A0007000000000000000000000000000" name="Societies"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<relation uuid="D0007000000000000000000000000000" name_Nto1="primaryDepartment" name_1toN="primaryDoctors" state="1" integrity="reject">
+		<related_field kind="source">
+			<field_ref uuid="F0001001000000000000000000000000" name="primaryDepartmentID">
+				<table_ref uuid="A0001000000000000000000000000000" name="Doctors"/>
+			</field_ref>
+		</related_field>
+		<related_field kind="destination">
+			<field_ref uuid="F0005000100000000000000000000000" name="ID">
+				<table_ref uuid="A0005000000000000000000000000000" name="Departments"/>
+			</field_ref>
+		</related_field>
+	</relation>
+	<index kind="regular" unique_keys="true" uuid="C0001000000000000000000000000000" type="7">
+		<field_ref uuid="F0001000100000000000000000000000" name="ID">
+			<table_ref uuid="A0001000000000000000000000000000" name="Doctors"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0002000000000000000000000000000" type="7">
+		<field_ref uuid="F0002000100000000000000000000000" name="ID">
+			<table_ref uuid="A0002000000000000000000000000000" name="DoctorDepartments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0003000000000000000000000000000" type="7">
+		<field_ref uuid="F0003000100000000000000000000000" name="ID">
+			<table_ref uuid="A0003000000000000000000000000000" name="DoctorSpecialties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0004000000000000000000000000000" type="7">
+		<field_ref uuid="F0004000100000000000000000000000" name="ID">
+			<table_ref uuid="A0004000000000000000000000000000" name="DoctorSocieties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0005000000000000000000000000000" type="7">
+		<field_ref uuid="F0005000100000000000000000000000" name="ID">
+			<table_ref uuid="A0005000000000000000000000000000" name="Departments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0006000000000000000000000000000" type="7">
+		<field_ref uuid="F0006000100000000000000000000000" name="ID">
+			<table_ref uuid="A0006000000000000000000000000000" name="Specialties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0007000000000000000000000000000" type="7">
+		<field_ref uuid="F0007000100000000000000000000000" name="ID">
+			<table_ref uuid="A0007000000000000000000000000000" name="Societies"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="true" uuid="C0008000000000000000000000000000" type="7">
+		<field_ref uuid="F0008000100000000000000000000000" name="ID">
+			<table_ref uuid="A0008000000000000000000000000000" name="Settings"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C000A000000000000000000000000000" type="3">
+		<field_ref uuid="F0002000300000000000000000000000" name="doctorID">
+			<table_ref uuid="A0002000000000000000000000000000" name="DoctorDepartments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C000B000000000000000000000000000" type="3">
+		<field_ref uuid="F0002000400000000000000000000000" name="departmentID">
+			<table_ref uuid="A0002000000000000000000000000000" name="DoctorDepartments"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C000C000000000000000000000000000" type="3">
+		<field_ref uuid="F0003000300000000000000000000000" name="doctorID">
+			<table_ref uuid="A0003000000000000000000000000000" name="DoctorSpecialties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C000D000000000000000000000000000" type="3">
+		<field_ref uuid="F0003000400000000000000000000000" name="specialtyID">
+			<table_ref uuid="A0003000000000000000000000000000" name="DoctorSpecialties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C000E000000000000000000000000000" type="3">
+		<field_ref uuid="F0004000300000000000000000000000" name="doctorID">
+			<table_ref uuid="A0004000000000000000000000000000" name="DoctorSocieties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C000F000000000000000000000000000" type="3">
+		<field_ref uuid="F0004000400000000000000000000000" name="societyID">
+			<table_ref uuid="A0004000000000000000000000000000" name="DoctorSocieties"/>
+		</field_ref>
+	</index>
+	<index kind="regular" unique_keys="false" uuid="C0010000000000000000000000000000" type="3">
+		<field_ref uuid="F0001001000000000000000000000000" name="primaryDepartmentID">
+			<table_ref uuid="A0001000000000000000000000000000" name="Doctors"/>
+		</field_ref>
+	</index>
+	<base_extra>
+		<journal_file journal_file_enabled="true"/>
+	</base_extra>
+</base>

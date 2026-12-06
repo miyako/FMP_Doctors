@@ -1,0 +1,280 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 980,
+	"windowMinHeight": 620,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "医師一覧",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 980,
+					"height": 620,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 980,
+					"height": 72,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "医師一覧",
+					"left": 28,
+					"top": 18,
+					"width": 320,
+					"height": 34,
+					"fontSize": 22,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"companyLabel": {
+					"type": "input",
+					"left": 560,
+					"top": 26,
+					"width": 392,
+					"height": 20,
+					"dataSource": "Form.companyName",
+					"dataSourceTypeHint": "text",
+					"fontSize": 12,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true,
+					"textAlign": "right"
+				},
+				"searchInput": {
+					"type": "input",
+					"left": 24,
+					"top": 92,
+					"width": 300,
+					"height": 32,
+					"dataSource": "Form.search",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF",
+					"placeholder": "氏名・カナ・施設で検索",
+					"events": [
+						"onDataChange"
+					],
+					"method": "ObjectMethods/searchInput.4dm"
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "新規医師",
+					"left": 620,
+					"top": 92,
+					"width": 120,
+					"height": 32,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnNew.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnOpen": {
+					"type": "button",
+					"text": "詳細を開く",
+					"left": 756,
+					"top": 92,
+					"width": 120,
+					"height": 32,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnOpen.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"doctorList": {
+					"type": "listbox",
+					"left": 24,
+					"top": 140,
+					"width": 932,
+					"height": 400,
+					"listboxType": "collection",
+					"dataSource": "Form.rows",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"rowHeight": "30px",
+					"fontSize": 13,
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "name",
+							"dataSource": "This.name",
+							"width": 150,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_name",
+								"text": "氏名"
+							}
+						},
+						{
+							"name": "nameKana",
+							"dataSource": "This.nameKana",
+							"width": 140,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_nameKana",
+								"text": "氏名カナ"
+							}
+						},
+						{
+							"name": "age",
+							"dataSource": "This.age",
+							"width": 50,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_age",
+								"text": "年齢"
+							}
+						},
+						{
+							"name": "gender",
+							"dataSource": "This.gender",
+							"width": 50,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_gender",
+								"text": "性別"
+							}
+						},
+						{
+							"name": "facility",
+							"dataSource": "This.facility",
+							"width": 165,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_facility",
+								"text": "所属施設"
+							}
+						},
+						{
+							"name": "primaryDepartment",
+							"dataSource": "This.primaryDepartment",
+							"width": 160,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_primaryDepartment",
+								"text": "代表診療科"
+							}
+						},
+						{
+							"name": "departmentCount",
+							"dataSource": "This.departmentCount",
+							"width": 70,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_departmentCount",
+								"text": "診療科"
+							}
+						},
+						{
+							"name": "specialtyCount",
+							"dataSource": "This.specialtyCount",
+							"width": 70,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_specialtyCount",
+								"text": "専門医"
+							}
+						},
+						{
+							"name": "societyCount",
+							"dataSource": "This.societyCount",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_societyCount",
+								"text": "学会"
+							}
+						}
+					],
+					"currentItemSource": "Form.selected",
+					"method": "ObjectMethods/doctorList.4dm",
+					"events": [
+						"onDoubleClick"
+					]
+				},
+				"statusLabel": {
+					"type": "input",
+					"left": 24,
+					"top": 556,
+					"width": 600,
+					"height": 20,
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 864,
+					"top": 552,
+					"width": 92,
+					"height": 32,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"action": "cancel"
+				}
+			}
+		}
+	]
+}

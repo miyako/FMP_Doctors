@@ -1,0 +1,1061 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1040,
+	"windowMinHeight": 720,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "医師情報",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {
+				"tabMain": {
+					"type": "tab",
+					"left": 24,
+					"top": 14,
+					"width": 520,
+					"height": 30,
+					"labels": [
+						"基本情報",
+						"診療科・備考",
+						"専門医・学会",
+						"学会"
+					],
+					"action": "gotoPage"
+				},
+				"doctorTitle": {
+					"type": "input",
+					"left": 570,
+					"top": 16,
+					"width": 300,
+					"height": 26,
+					"dataSource": "Form.doctorTitle",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"countText": {
+					"type": "input",
+					"left": 880,
+					"top": 16,
+					"width": 120,
+					"height": 26,
+					"dataSource": "Form.doctorCountText",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 24,
+					"top": 50,
+					"width": 90,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 128,
+					"top": 50,
+					"width": 90,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 1010,
+					"top": 14,
+					"width": 90,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"action": "cancel"
+				}
+			}
+		},
+		{
+			"objects": {
+				"l_name": {
+					"type": "text",
+					"text": "氏名",
+					"left": 36,
+					"top": 90,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_name": {
+					"type": "input",
+					"left": 160,
+					"top": 92,
+					"width": 360,
+					"height": 28,
+					"dataSource": "Form.doctor.name",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_nameKana": {
+					"type": "text",
+					"text": "氏名カナ",
+					"left": 36,
+					"top": 128,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_nameKana": {
+					"type": "input",
+					"left": 160,
+					"top": 130,
+					"width": 360,
+					"height": 28,
+					"dataSource": "Form.doctor.nameKana",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_birthDate": {
+					"type": "text",
+					"text": "生年月日",
+					"left": 36,
+					"top": 166,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_birthDate": {
+					"type": "input",
+					"left": 160,
+					"top": 168,
+					"width": 360,
+					"height": 28,
+					"dataSource": "Form.doctor.birthDate",
+					"dataSourceTypeHint": "date",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF",
+					"dateFormat": "systemShort"
+				},
+				"l_ageText": {
+					"type": "text",
+					"text": "年齢",
+					"left": 36,
+					"top": 204,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_ageText": {
+					"type": "input",
+					"left": 160,
+					"top": 206,
+					"width": 360,
+					"height": 28,
+					"dataSource": "Form.ageText",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"l_gender": {
+					"type": "text",
+					"text": "性別",
+					"left": 36,
+					"top": 242,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_gender": {
+					"type": "dropdown",
+					"left": 160,
+					"top": 244,
+					"width": 360,
+					"height": 28,
+					"dataSource": "Form.ddGender",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13
+				},
+				"l_licenseNumber": {
+					"type": "text",
+					"text": "医籍登録番号",
+					"left": 36,
+					"top": 280,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_licenseNumber": {
+					"type": "input",
+					"left": 160,
+					"top": 282,
+					"width": 360,
+					"height": 28,
+					"dataSource": "Form.doctor.licenseNumber",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_licenseDate": {
+					"type": "text",
+					"text": "医籍登録年月日",
+					"left": 36,
+					"top": 318,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_licenseDate": {
+					"type": "input",
+					"left": 160,
+					"top": 320,
+					"width": 360,
+					"height": 28,
+					"dataSource": "Form.doctor.licenseDate",
+					"dataSourceTypeHint": "date",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF",
+					"dateFormat": "systemShort"
+				},
+				"l_jmaMemberId": {
+					"type": "text",
+					"text": "日医会員ID",
+					"left": 36,
+					"top": 356,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_jmaMemberId": {
+					"type": "input",
+					"left": 160,
+					"top": 358,
+					"width": 360,
+					"height": 28,
+					"dataSource": "Form.doctor.jmaMemberId",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_facility": {
+					"type": "text",
+					"text": "所属施設名",
+					"left": 560,
+					"top": 90,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_facility": {
+					"type": "input",
+					"left": 680,
+					"top": 86,
+					"width": 330,
+					"height": 28,
+					"dataSource": "Form.doctor.facility",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_phone": {
+					"type": "text",
+					"text": "連絡先電話番号",
+					"left": 560,
+					"top": 128,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_phone": {
+					"type": "input",
+					"left": 680,
+					"top": 124,
+					"width": 330,
+					"height": 28,
+					"dataSource": "Form.doctor.phone",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_postalCode": {
+					"type": "text",
+					"text": "連絡先郵便番号",
+					"left": 560,
+					"top": 166,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_postalCode": {
+					"type": "input",
+					"left": 680,
+					"top": 162,
+					"width": 330,
+					"height": 28,
+					"dataSource": "Form.doctor.postalCode",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_address": {
+					"type": "text",
+					"text": "連絡先住所",
+					"left": 560,
+					"top": 204,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_address": {
+					"type": "input",
+					"left": 680,
+					"top": 200,
+					"width": 330,
+					"height": 28,
+					"dataSource": "Form.doctor.address",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_email": {
+					"type": "text",
+					"text": "連絡先メールアドレス",
+					"left": 560,
+					"top": 242,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_email": {
+					"type": "input",
+					"left": 680,
+					"top": 238,
+					"width": 330,
+					"height": 28,
+					"dataSource": "Form.doctor.email",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_note": {
+					"type": "text",
+					"text": "備考",
+					"left": 560,
+					"top": 280,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_note": {
+					"type": "input",
+					"left": 680,
+					"top": 276,
+					"width": 330,
+					"height": 28,
+					"dataSource": "Form.doctor.note",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_primaryDepartment": {
+					"type": "text",
+					"text": "代表診療科",
+					"left": 560,
+					"top": 318,
+					"width": 110,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_primaryDepartment": {
+					"type": "dropdown",
+					"left": 680,
+					"top": 314,
+					"width": 330,
+					"height": 28,
+					"dataSource": "Form.ddPrimaryDepartment",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13
+				},
+				"statusLabel": {
+					"type": "input",
+					"left": 36,
+					"top": 470,
+					"width": 700,
+					"height": 22,
+					"dataSource": "Form.status",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				}
+			}
+		},
+		{
+			"objects": {
+				"gList": {
+					"type": "groupBox",
+					"text": "診療科一覧",
+					"left": 24,
+					"top": 70,
+					"width": 560,
+					"height": 470
+				},
+				"gEdit": {
+					"type": "groupBox",
+					"text": "診療科編集",
+					"left": 610,
+					"top": 70,
+					"width": 420,
+					"height": 470
+				},
+				"itemList": {
+					"type": "listbox",
+					"left": 44,
+					"top": 96,
+					"width": 520,
+					"height": 380,
+					"listboxType": "collection",
+					"dataSource": "Form.doctor.doctorDepartments",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"rowHeight": "30px",
+					"fontSize": 13,
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "department",
+							"dataSource": "This.departmentLabel",
+							"width": 220,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_department",
+								"text": "診療科"
+							}
+						},
+						{
+							"name": "note",
+							"dataSource": "This.note",
+							"width": 280,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_note",
+								"text": "メモ"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedDepartment",
+					"method": "ObjectMethods/itemListDepartment.4dm",
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"l_selDept": {
+					"type": "text",
+					"text": "診療科",
+					"left": 630,
+					"top": 110,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"ddEditDepartment": {
+					"type": "dropdown",
+					"left": 760,
+					"top": 108,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.ddDepartmentEdit",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13
+				},
+				"l_note": {
+					"type": "text",
+					"text": "メモ",
+					"left": 630,
+					"top": 158,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_note": {
+					"type": "input",
+					"left": 760,
+					"top": 156,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.selectedDepartment.note",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_addDept": {
+					"type": "text",
+					"text": "診療科を追加",
+					"left": 630,
+					"top": 230,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"ddAddDepartment": {
+					"type": "dropdown",
+					"left": 760,
+					"top": 228,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.ddDepartmentAdd",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13
+				},
+				"btnApplyDepartment": {
+					"type": "button",
+					"text": "選択を反映",
+					"left": 630,
+					"top": 280,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnApplyDepartment.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnAddDepartment": {
+					"type": "button",
+					"text": "追加",
+					"left": 750,
+					"top": 280,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnAddDepartment.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDeleteDepartment": {
+					"type": "button",
+					"text": "削除",
+					"left": 870,
+					"top": 280,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnDeleteDepartment.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"gList": {
+					"type": "groupBox",
+					"text": "専門医一覧",
+					"left": 24,
+					"top": 70,
+					"width": 560,
+					"height": 470
+				},
+				"gEdit": {
+					"type": "groupBox",
+					"text": "専門医編集",
+					"left": 610,
+					"top": 70,
+					"width": 420,
+					"height": 470
+				},
+				"itemList": {
+					"type": "listbox",
+					"left": 44,
+					"top": 96,
+					"width": 520,
+					"height": 380,
+					"listboxType": "collection",
+					"dataSource": "Form.doctor.doctorSpecialties",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"rowHeight": "30px",
+					"fontSize": 13,
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "specialty",
+							"dataSource": "This.specialtyLabel",
+							"width": 240,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_specialty",
+								"text": "専門医領域"
+							}
+						},
+						{
+							"name": "acquired",
+							"dataSource": "This.acquiredLabel",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_acquired",
+								"text": "取得年月日"
+							}
+						},
+						{
+							"name": "note",
+							"dataSource": "This.note",
+							"width": 145,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_note",
+								"text": "メモ"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedSpecialty",
+					"method": "ObjectMethods/itemListSpecialty.4dm",
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"l_selSpec": {
+					"type": "text",
+					"text": "専門医領域",
+					"left": 630,
+					"top": 110,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"ddEditSpecialty": {
+					"type": "dropdown",
+					"left": 760,
+					"top": 108,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.ddSpecialtyEdit",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13
+				},
+				"l_acq": {
+					"type": "text",
+					"text": "取得年月日",
+					"left": 630,
+					"top": 158,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_acquired": {
+					"type": "input",
+					"left": 760,
+					"top": 156,
+					"width": 180,
+					"height": 28,
+					"dataSource": "Form.selectedSpecialty.acquiredOn",
+					"dataSourceTypeHint": "date",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF",
+					"dateFormat": "systemShort"
+				},
+				"l_note": {
+					"type": "text",
+					"text": "メモ",
+					"left": 630,
+					"top": 206,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_note": {
+					"type": "input",
+					"left": 760,
+					"top": 204,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.selectedSpecialty.note",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_addSpec": {
+					"type": "text",
+					"text": "専門医を追加",
+					"left": 630,
+					"top": 280,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"ddAddSpecialty": {
+					"type": "dropdown",
+					"left": 760,
+					"top": 278,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.ddSpecialtyAdd",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13
+				},
+				"btnApplySpecialty": {
+					"type": "button",
+					"text": "選択を反映",
+					"left": 630,
+					"top": 330,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnApplySpecialty.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnAddSpecialty": {
+					"type": "button",
+					"text": "追加",
+					"left": 750,
+					"top": 330,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnAddSpecialty.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDeleteSpecialty": {
+					"type": "button",
+					"text": "削除",
+					"left": 870,
+					"top": 330,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnDeleteSpecialty.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		},
+		{
+			"objects": {
+				"gList": {
+					"type": "groupBox",
+					"text": "学会一覧",
+					"left": 24,
+					"top": 70,
+					"width": 560,
+					"height": 470
+				},
+				"gEdit": {
+					"type": "groupBox",
+					"text": "学会編集",
+					"left": 610,
+					"top": 70,
+					"width": 420,
+					"height": 470
+				},
+				"itemList": {
+					"type": "listbox",
+					"left": 44,
+					"top": 96,
+					"width": 520,
+					"height": 380,
+					"listboxType": "collection",
+					"dataSource": "Form.doctor.doctorSocieties",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"rowHeight": "30px",
+					"fontSize": 13,
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "society",
+							"dataSource": "This.societyLabel",
+							"width": 240,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_society",
+								"text": "学会名"
+							}
+						},
+						{
+							"name": "memberNumber",
+							"dataSource": "This.memberNumber",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_memberNumber",
+								"text": "会員番号"
+							}
+						},
+						{
+							"name": "note",
+							"dataSource": "This.note",
+							"width": 155,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_note",
+								"text": "メモ"
+							}
+						}
+					],
+					"currentItemSource": "Form.selectedSociety",
+					"method": "ObjectMethods/itemListSociety.4dm",
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"l_selSoc": {
+					"type": "text",
+					"text": "学会",
+					"left": 630,
+					"top": 110,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"ddEditSociety": {
+					"type": "dropdown",
+					"left": 760,
+					"top": 108,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.ddSocietyEdit",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13
+				},
+				"l_member": {
+					"type": "text",
+					"text": "会員番号",
+					"left": 630,
+					"top": 158,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_memberNumber": {
+					"type": "input",
+					"left": 760,
+					"top": 156,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.selectedSociety.memberNumber",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_note": {
+					"type": "text",
+					"text": "メモ",
+					"left": 630,
+					"top": 206,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_note": {
+					"type": "input",
+					"left": 760,
+					"top": 204,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.selectedSociety.note",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_addSoc": {
+					"type": "text",
+					"text": "学会を追加",
+					"left": 630,
+					"top": 280,
+					"width": 120,
+					"height": 24,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"ddAddSociety": {
+					"type": "dropdown",
+					"left": 760,
+					"top": 278,
+					"width": 250,
+					"height": 28,
+					"dataSource": "Form.ddSocietyAdd",
+					"dataSourceTypeHint": "object",
+					"fontSize": 13
+				},
+				"btnApplySociety": {
+					"type": "button",
+					"text": "選択を反映",
+					"left": 630,
+					"top": 330,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnApplySociety.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnAddSociety": {
+					"type": "button",
+					"text": "追加",
+					"left": 750,
+					"top": 330,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnAddSociety.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDeleteSociety": {
+					"type": "button",
+					"text": "削除",
+					"left": 870,
+					"top": 330,
+					"width": 110,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnDeleteSociety.4dm",
+					"events": [
+						"onClick"
+					]
+				}
+			}
+		}
+	]
+}

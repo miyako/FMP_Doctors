@@ -1,0 +1,333 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 980,
+	"windowMinHeight": 620,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "学会マスタ",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 980,
+					"height": 620,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 980,
+					"height": 68,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"titleLabel": {
+					"type": "text",
+					"text": "学会マスタ",
+					"left": 28,
+					"top": 14,
+					"width": 360,
+					"height": 36,
+					"fontSize": 22,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold"
+				},
+				"countText": {
+					"type": "input",
+					"left": 420,
+					"top": 24,
+					"width": 300,
+					"height": 22,
+					"dataSource": "Form.countText",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 868,
+					"top": 14,
+					"width": 88,
+					"height": 32,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"action": "cancel"
+				},
+				"itemList": {
+					"type": "listbox",
+					"left": 24,
+					"top": 96,
+					"width": 560,
+					"height": 440,
+					"listboxType": "collection",
+					"dataSource": "Form.items",
+					"resizingMode": "legacy",
+					"selectionMode": "single",
+					"rowHeight": "30px",
+					"fontSize": 13,
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "societyNumber",
+							"dataSource": "This.societyNumber",
+							"width": 65,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_societyNumber",
+								"text": "番号"
+							}
+						},
+						{
+							"name": "name",
+							"dataSource": "This.name",
+							"width": 220,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_name",
+								"text": "学会名"
+							}
+						},
+						{
+							"name": "url",
+							"dataSource": "This.url",
+							"width": 140,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_url",
+								"text": "URL"
+							}
+						},
+						{
+							"name": "nameKana",
+							"dataSource": "This.nameKana",
+							"width": 120,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h_nameKana",
+								"text": "ふりがな"
+							}
+						}
+					],
+					"currentItemSource": "Form.current",
+					"method": "ObjectMethods/itemList.4dm",
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"editBox": {
+					"type": "rectangle",
+					"left": 610,
+					"top": 96,
+					"width": 346,
+					"height": 440,
+					"fill": "#FFFFFF",
+					"stroke": "#E1E6EC"
+				},
+				"editTitle": {
+					"type": "input",
+					"left": 626,
+					"top": 110,
+					"width": 314,
+					"height": 24,
+					"dataSource": "Form.editTitle",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				},
+				"l_societyNumber": {
+					"type": "text",
+					"text": "学会番号",
+					"left": 626,
+					"top": 154,
+					"width": 110,
+					"height": 22,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_societyNumber": {
+					"type": "input",
+					"left": 760,
+					"top": 150,
+					"width": 180,
+					"height": 28,
+					"dataSource": "Form.edit.societyNumber",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_name": {
+					"type": "text",
+					"text": "学会名",
+					"left": 626,
+					"top": 198,
+					"width": 110,
+					"height": 22,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_name": {
+					"type": "input",
+					"left": 760,
+					"top": 194,
+					"width": 180,
+					"height": 28,
+					"dataSource": "Form.edit.name",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_url": {
+					"type": "text",
+					"text": "URL",
+					"left": 626,
+					"top": 242,
+					"width": 110,
+					"height": 22,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_url": {
+					"type": "input",
+					"left": 760,
+					"top": 238,
+					"width": 180,
+					"height": 28,
+					"dataSource": "Form.edit.url",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"l_nameKana": {
+					"type": "text",
+					"text": "ふりがな",
+					"left": 626,
+					"top": 286,
+					"width": 110,
+					"height": 22,
+					"fontSize": 12,
+					"stroke": "#3C4858"
+				},
+				"i_nameKana": {
+					"type": "input",
+					"left": 760,
+					"top": 282,
+					"width": 180,
+					"height": 28,
+					"dataSource": "Form.edit.nameKana",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#1A1A1A",
+					"fill": "#FFFFFF"
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "新規",
+					"left": 626,
+					"top": 336,
+					"width": 96,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnNew.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "削除",
+					"left": 736,
+					"top": 336,
+					"width": 96,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "保存",
+					"left": 846,
+					"top": 336,
+					"width": 96,
+					"height": 30,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"messageText": {
+					"type": "input",
+					"left": 626,
+					"top": 384,
+					"width": 314,
+					"height": 44,
+					"dataSource": "Form.message",
+					"dataSourceTypeHint": "text",
+					"fontSize": 13,
+					"multiline": "no",
+					"stroke": "#6B7A8C",
+					"fill": "transparent",
+					"enterable": false,
+					"focusable": false,
+					"borderStyle": "none",
+					"hideFocusRing": true
+				}
+			}
+		}
+	]
+}

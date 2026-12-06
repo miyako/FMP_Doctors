@@ -1,0 +1,104 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"colorScheme": "light",
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 560,
+	"windowMinHeight": 360,
+	"windowMaxWidth": 32767,
+	"windowMaxHeight": 32767,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"method": "method.4dm",
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "About",
+	"destination": "detailScreen",
+	"pages": [
+		{
+			"objects": {}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 560,
+					"height": 360,
+					"fill": "#F5F7FA",
+					"stroke": "#F5F7FA"
+				},
+				"band": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 560,
+					"height": 90,
+					"fill": "#2F54E5",
+					"stroke": "#2F54E5"
+				},
+				"title": {
+					"type": "text",
+					"text": "医師名簿管理",
+					"left": 0,
+					"top": 22,
+					"width": 560,
+					"height": 46,
+					"fontSize": 26,
+					"stroke": "#FFFFFF",
+					"fontWeight": "bold",
+					"textAlign": "center"
+				},
+				"body1": {
+					"type": "text",
+					"text": "Claris FileMaker サンプルアプリ 0101「医師名簿」の 4D 21.2 移植版です。",
+					"left": 40,
+					"top": 130,
+					"width": 480,
+					"height": 40,
+					"fontSize": 13,
+					"stroke": "#3C4858",
+					"textAlign": "center"
+				},
+				"body2": {
+					"type": "text",
+					"text": "診療科・専門医・学会のマスタと、医師ごとの登録内容を管理します。",
+					"left": 40,
+					"top": 180,
+					"width": 480,
+					"height": 40,
+					"fontSize": 13,
+					"stroke": "#3C4858",
+					"textAlign": "center"
+				},
+				"body3": {
+					"type": "text",
+					"text": "https://content.claris.com/jpapps/0101",
+					"left": 40,
+					"top": 240,
+					"width": 480,
+					"height": 24,
+					"fontSize": 11,
+					"stroke": "#6B7A8C",
+					"textAlign": "center"
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "閉じる",
+					"left": 380,
+					"top": 300,
+					"width": 120,
+					"height": 32,
+					"fontSize": 13,
+					"stroke": "#1A1A1A",
+					"action": "cancel"
+				}
+			}
+		}
+	]
+}
