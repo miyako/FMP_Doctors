@@ -31,3 +31,6 @@
 	.input, input.input { fill: #2A2A2A; stroke: #E0E0E0; }
 	.readout, input.readout { fill: transparent; stroke: #A0A0A0; }
 }
+
+/* The brand band keeps the same fill in both schemes, so labels on it use one value. */
+.bandMuted, input.bandMuted { fill: transparent; stroke: #D6DFFF; }

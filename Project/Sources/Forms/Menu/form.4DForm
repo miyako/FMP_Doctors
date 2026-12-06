@@ -61,13 +61,12 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 13,
 					"multiline": "no",
-					"stroke": "#D6DFFF",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"textAlign": "center"
+					"textAlign": "center",
+					"class": "bandMuted"
 				},
 				"btnDoctors": {
 					"type": "button",

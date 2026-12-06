@@ -60,13 +60,12 @@
 					"dataSourceTypeHint": "text",
 					"fontSize": 12,
 					"multiline": "no",
-					"stroke": "#6B7A8C",
-					"fill": "transparent",
 					"enterable": false,
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"textAlign": "right"
+					"textAlign": "right",
+					"class": "bandMuted"
 				},
 				"searchInput": {
 					"type": "input",

@@ -64,7 +64,7 @@
 					"focusable": false,
 					"borderStyle": "none",
 					"hideFocusRing": true,
-					"class": "readout"
+					"class": "bandMuted"
 				},
 				"btnClose": {
 					"type": "button",
