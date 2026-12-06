@@ -1,6 +1,6 @@
 // Double-click opens the doctor detail.
 
-If (FORM Event.code=On Double Click)
+If (FORM Event.code=On Double Clicked)
 	If (Form.selected#Null)
 		var $data : Object
 		$data:={doctorID: Form.selected.ID}

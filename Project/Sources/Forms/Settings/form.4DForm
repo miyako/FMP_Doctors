@@ -56,7 +56,7 @@
 				"btnClose": {
 					"type": "button",
 					"text": "閉じる",
-					"left": 452,
+					"left": 448,
 					"top": 18,
 					"width": 88,
 					"height": 32,

@@ -45,9 +45,9 @@
 				"title": {
 					"type": "text",
 					"text": "医師名簿管理",
-					"left": 0,
+					"left": 24,
 					"top": 22,
-					"width": 560,
+					"width": 512,
 					"height": 46,
 					"fontSize": 26,
 					"stroke": "#FFFFFF",

@@ -10,8 +10,8 @@
 	"windowMinHeight": 720,
 	"windowMaxWidth": 32767,
 	"windowMaxHeight": 32767,
-	"rightMargin": 0,
-	"bottomMargin": 0,
+	"rightMargin": 24,
+	"bottomMargin": 24,
 	"method": "method.4dm",
 	"events": [
 		"onLoad"
