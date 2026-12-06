@@ -89,11 +89,17 @@ dev/
 └── make_sample_data.py  output/fm.json から Resources/sampleData.json を再生成
 Documentation/
 ├── images/              README 用スクリーンショット
-└── Port-mapping.md      FileMaker → 4D の対応表
+├── Port-mapping.md      FileMaker → 4D の対応表
+├── forms.md             フォーム一覧と画面構成
+├── methods.md           プロジェクト/フォーム/オブジェクトメソッド一覧
+└── classes.md           ORDA エンティティクラス一覧
 ```
 
 元の FileMaker フィールドと 4D の属性の対応、レイアウト・スクリプトの対応は
 [Documentation/Port-mapping.md](Documentation/Port-mapping.md) にまとめています。
+フォーム・メソッド・クラスの一覧は
+[forms.md](Documentation/forms.md) / [methods.md](Documentation/methods.md) /
+[classes.md](Documentation/classes.md) を参照してください。
 
 ## 検証
 
